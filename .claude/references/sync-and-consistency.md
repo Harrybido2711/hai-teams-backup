@@ -1,6 +1,6 @@
 # Keeping things in sync
 
-<!-- size-budget: 8200 -->
+<!-- size-budget: 8600 -->
 <!-- One job — the four layers and when each applies — and it grew a layer on 2026-09-07 rather
      than a second job. Layer 4 carries its own procedure because it is the only layer nothing
      automatic checks: no hook fires when a finished model is left out of a workbook. Layer 3 grew
@@ -107,6 +107,9 @@ and dates, plus a `Mirror-of: <local sha>` trailer it resumes from — and pushe
   `backup` is the complete copy.
 - **Is origin current?** `push_origin.py --check` — origin's tree equals main's minus the excluded
   entries, or it says what is wrong. `sync_audit.py` prints the same line.
+- **A pull request to `upstream` is opened from `origin`**, so upstream's history must be in the
+  mirror. A local merge of `upstream/main` keeps it as a parent in the mirrored commit; a merge of a
+  local branch, which carries the agent files, is mirrored with one parent.
 
 ## Disagreeing with the check
 

@@ -78,14 +78,20 @@ def build(tip):
     parent, ptree, made, skipped = tip, tree_of(tip), [], []
     for c in git("rev-list", "--reverse", "--first-parent", f"{src}..{BRANCH}").split():
         tree = filtered_tree(c)
-        if tree == ptree:
+        # A merge keeps each other parent that carries no agent files and is not already in the
+        # mirror — upstream's commits, so a pull request to upstream sees the merge. A parent that
+        # does carry them (a local side branch) is dropped: its changes are in the merge's tree.
+        extra = [p for p in git("rev-list", "--parents", "-n1", c).split()[2:]
+                 if not leaked(p) and not is_ancestor(p, parent)]
+        if tree == ptree and not extra:
             skipped.append(c)
             continue
         an, ae, ad, cn, ce, cd, body = git(
             "log", "-1", "--date=raw", "--format=%an%x00%ae%x00%ad%x00%cn%x00%ce%x00%cd%x00%B", c).split("\0", 6)
         env = dict(os.environ, GIT_AUTHOR_NAME=an, GIT_AUTHOR_EMAIL=ae, GIT_AUTHOR_DATE=ad,
                    GIT_COMMITTER_NAME=cn, GIT_COMMITTER_EMAIL=ce, GIT_COMMITTER_DATE=cd)
-        parent = git("commit-tree", tree, "-p", parent, env=env, input=with_trailer(body, c)).strip()
+        parents = [a for p in [parent, *extra] for a in ("-p", p)]
+        parent = git("commit-tree", tree, *parents, env=env, input=with_trailer(body, c)).strip()
         ptree = tree
         made.append((c, parent))
     return parent, made, skipped
