@@ -186,7 +186,9 @@ attempts in the core's `sample_call`. Ceiling texts are the bbh and MMLU sample 
   seed 42, Deepseek's answers repeated but its token counts did not.
 - **Run order**: the user verifies. Then one transfer: the core, the three runners, the three
   `run_neg_sample5.sh`, `sample5.json`, `build_sample5.py` and the test, with `md5sum` on both
-  sides. Then `sbatch run_neg_sample5.sh` per model, from anywhere. **Not on Quest.** The local
+  sides. Then `sbatch run_neg_sample5.sh` per model, from anywhere. **On Quest since 2026-12-02**
+  (the whole tree matched to origin, [INDEX](../../../INDEX.md) § Where the project is); nothing
+  submitted — submitting still waits for the user's verification. The local
   `.env` here has no `DEEPSEEK_API_KEY`; Quest's has not been checked for it or for `DEEPINFRA_API_KEY`.
 
 ## Its own traps

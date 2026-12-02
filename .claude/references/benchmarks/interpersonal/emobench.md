@@ -103,8 +103,10 @@ the reported numbers**, so accuracy may drift from the workbook.
 - **Test:** `test_emo_sample10.py` — legacy files pinned by md5 and git (git SKIPPED on Quest),
   prompts, each runner's 41-call run against a fake `openai`, the scorer, the harness.
 - **Run order:** `run_emo_sample10.sh` per folder, one serial job, absolute paths, `--save-every
-  1`, logs `log_sample10.*` appended. **Not on Quest.** `EmoBench/.env` has no `DEEPINFRA_API_KEY`
-  locally (the smokes passed it in the environment); Quest's is unchecked.
+  1`, logs `log_sample10.*` appended. **On Quest since 2026-12-02** (the whole tree matched to
+  origin, [INDEX](../../../INDEX.md) § Where the project is); nothing submitted — submitting still
+  waits for the user's verification. `EmoBench/.env` has no `DEEPINFRA_API_KEY` locally (the smokes
+  passed it in the environment); Quest's is unchecked.
 - **Known limits:** the harness is MMLU's, so its stop windows apply
   ([mmlu.md](../tasks/mmlu.md), Known limits). Deepseek's `reasoning_content` fallback is prose the
   JSON parser seldom reads, so it counts as a parse failure.

@@ -30,6 +30,15 @@ page, and carrying one across benchmarks is the mistake that split is there to p
 
 ## Where the project is
 
+- **Quest matched to origin main — 2026-12-02, the user's request.** Every file of origin's tree is
+  on Quest under `/gpfs/projects/p32983/`, origin's non-benchmark top-level entries included,
+  checked by git blob hash: 19,278 of 19,280 identical. The two that differ are
+  `EmoBench/EMO_Gemini_Flash3.5lite_Google/log.{txt,err}`, Quest's own logs, which match no version
+  in git and were left as they are. Uploading created only absent files; the 17 files where Quest
+  was behind (the cores of bbh, mmlu, DocVQA, NegotiationToM and AwareBench, their runners, five
+  docs) were overwritten after a copy to `~/quest_sync_backup_20261202/`. The 7,167 files only on
+  Quest — ten `.env`, logs, Wonderbread's screenshots and gitignored SOP files, `.pyc` — were kept.
+  The sample-rerun code went up with it; **nothing was submitted**.
 - **Sync state — audited 2026-10-12.** Local, `origin` and `backup` agree. NegotiationToM's luna and
   flash-lite runners and the per-row usage in `neg_eval_core.py` went to Quest and into git on
   2026-10-12, then their review fixes (`0813b65`): 49 code files each side, none differing, and

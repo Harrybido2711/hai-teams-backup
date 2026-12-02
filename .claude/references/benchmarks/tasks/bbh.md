@@ -1,6 +1,6 @@
 # BIG-Bench Hard — benchmark card
 
-<!-- size-budget: 13500 -->
+<!-- size-budget: 13700 -->
 <!-- One job, not two: the card for one benchmark. It runs long because bbh carries eight
      providers, a broken run that must not be read as a result, and the incident that produced the
      project's one-scorer rule. The split that would shrink it already happened into
@@ -73,7 +73,8 @@ selected models, `Tempo_results.xlsx` for all ten, each with its sources and set
 refreshed from these files on 2026-09-07: 76 cells changed in `Tempo_results.xlsx`, 0 in
 `Final_result.xlsx`, which already matched.
 
-**bbh ran locally, not on Quest** — `sacct` has no bbh job. Quest holds the code and data only.
+**bbh ran locally, not on Quest** — `sacct` has no bbh job. Quest held the code and data only
+until 2026-12-02, when matching Quest to origin copied the results up too; they did not run there.
 
 ## Scoring — one matcher, imported, for every model
 
@@ -135,7 +136,9 @@ per model in [bbh-parameters.md](bbh-parameters.md) § The sample rerun.
   runners, five `run_bbh_sample5.sh`, `sample5.json`, the test — `md5sum` both sides;
   `sbatch run_bbh_sample5.sh` per model, from anywhere (absolute paths, logs appended to
   `log_sample5.*` in the folder). Exit 1 = failed or unfinished rows (resubmit), 2 = a
-  forced answer to read, 3 = thinking came back. **Not on Quest yet**; whether Quest's `.env` has
+  forced answer to read, 3 = thinking came back. **On Quest since 2026-12-02** (the whole tree
+  matched to origin, [INDEX](../../../INDEX.md) § Where the project is); nothing submitted —
+  submitting still waits for the user's verification. Whether Quest's `.env` has
   `DEEPINFRA_API_KEY` and `OPENROUTER_API_KEY`, and `/projects` resolves as written, is unverified.
 - **Known limits** (final review, 2026-11-19; none blocking): a SIGTERM inside
   `run_sample_tasks`' end-of-task `finally` (about 1.4 ms a task) or during a halt's unwinding drops

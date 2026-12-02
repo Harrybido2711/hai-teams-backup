@@ -1,6 +1,6 @@
 # Quest
 
-<!-- size-budget: 11000 -->
+<!-- size-budget: 11600 -->
 
 Northwestern's cluster. Key-based SSH to `uwr0681@login.quest.northwestern.edu`
 (`~/.ssh/id_ed25519`); project space `/gpfs/projects/p32983/`. **Each benchmark's remote path is on
@@ -8,11 +8,15 @@ its page in [benchmarks/](benchmarks/README.md)** — read it there, never infer
 tree. Never ask for or use the NetID password. `client_global_hostkeys_prove_confirm ... libcrypto`
 on connect is cosmetic; filter it out.
 
-**Hard boundary:** under `/projects/p32983` touch only this account's (`uwr0681`) directories —
-`Interpersonal_processes_benchmarks/` (NegotiationToM, EmoBench) and `Tasks_benchmarks/` (DocVQA,
-bbh, mmlu), moved there 2026-08-23 and 2026-08-30. The flat top-level folders — `bbh`, `mmlu`,
-`LLMs-Planning-main`, the `*_DocVQA` copies, `pythonenvs`, `eval`, `gen-ai-ngt` — belong to other
-accounts. An old flat path such as `/gpfs/projects/p32983/NegotiationToM` is stale.
+**Hard boundary:** under `/projects/p32983` touch only this account's (`uwr0681`) entries — the
+four team-process folders (`Action_`, `Interpersonal_`, `Transition_processes_benchmarks/` and
+`Tasks_benchmarks/`) and, since 2026-12-02, the rest of origin's top level (`LLM_as_judge/`,
+`Results/`, `PLAN.md` and the like), put there when the user had Quest matched to origin main. The
+other flat folders — `bbh`, `mmlu`, `LLMs-Planning-main`, `TruthfulQA-main`,
+`sycophancy-eval-main`, `SQA Release 1.0`, the `*_DocVQA` copies, `pythonenvs` (`cpz1698`), `eval`
+(`wxw6517`), `gen-ai-ngt` (`gdg0095`) — belong to other accounts. `ls -l` names the owner; check it
+before touching anything at that level. An old flat path such as
+`/gpfs/projects/p32983/NegotiationToM` is stale.
 
 ## Transferring
 

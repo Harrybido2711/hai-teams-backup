@@ -279,15 +279,16 @@ follows, and none holds a benchmark-specific path — so they are adapted to a t
   currently unrecorded — re-establish it before relying on any claim about which upstream a folder
   came from.
 - **Remotes:** `origin` and `backup` are ours; `backup` gets everything, `origin` gets main without
-  the agent files (since 2026-12-01, `push_origin.py`; the list: `sync-and-consistency.md` § Layer 3). `upstream` (cpzambo/hai-teams) is
-  the collaborator's and is never pushed to; our work reaches it only as a pull request from
-  `origin`, merged on their side.
+  the agent files (since 2026-12-01, `push_origin.py`; the list: `sync-and-consistency.md` § Layer 3). `upstream` (gabe-gshah/hai-teams —
+  transferred from cpzambo/hai-teams, which redirects) is the collaborator's and is never pushed to;
+  our work reaches it only as a pull request from `origin`, merged on their side.
 - **upstream was merged with our tree kept whole** (`git merge -s ours upstream/main`, the user,
   2026-12-02 — "以现在的为主"). The two had diverged at `05908ac5` (2026-05-28): the collaborator's
   June clean-up regrouped `bbh/`, `mmlu/` and `DocVQA/` by model while ours regrouped them by team
   process, 612 conflicting paths. 163 of the files upstream added or changed after that base match
   no file of ours — their June bbh reruns per model, the `mmlu/*/` rescore scripts, DocVQA's gemma
-  and qwen results — and are **not in our tree**; they stay in history, `git show a8485f5c:<path>`.
+  and qwen results — and are **not in our tree**; they stay in history, `git show a8485f5c:<path>`. The user merged
+  pull request #8 the same day (`cb4d6c57`, a merge commit): upstream's tree now equals origin's.
 
 ## Open work
 

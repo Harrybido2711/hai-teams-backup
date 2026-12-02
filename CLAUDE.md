@@ -188,7 +188,8 @@ Detail on any of the four, and when layers 2 and 4 apply at all:
   user's decision). So: `git push backup main`, then `python3 .claude/scripts/push_origin.py`. Never
   `git push origin` and never `git pull origin` — which files, why, and what a clone of `origin`
   lacks: `references/sync-and-consistency.md` § Layer 3.
-  **`upstream` (cpzambo/hai-teams) is the collaborator's and is never pushed to.**
+  **`upstream` (gabe-gshah/hai-teams, formerly cpzambo/hai-teams) is the collaborator's and is never
+  pushed to.**
 - **Stage explicit paths for git. Never `git add -A`** — an unattended loop that did swept unreviewed
   work into commits named "watcher checkpoint" and pushed them to both remotes. The rule above raises
   how *often* you commit; it does not relax what you are allowed to stage.
