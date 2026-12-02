@@ -3,7 +3,7 @@
 
     python3 .claude/scripts/sync_audit.py                 # every benchmark whose page names a Quest path
     python3 .claude/scripts/sync_audit.py bbh docvqa      # just these page stems
-    python3 .claude/scripts/sync_audit.py --fetch         # fetch origin and backup first
+    python3 .claude/scripts/sync_audit.py --fetch         # fetch origin and backup first (origin: push_origin.py --check)
     python3 .claude/scripts/sync_audit.py --json out.json # also write the full lists
 
 Paths come from each benchmark's page (`| Local |` and `| Quest |` rows), never from this file, so a
@@ -59,10 +59,12 @@ def git_layer(fetch):
             run(["git", "fetch", "-q", remote], cwd=REPO)
     head = run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO)[1].strip()
     lines = [f"local HEAD {head}"]
-    for remote in ("origin", "backup"):
-        rc, out, _ = run(["git", "rev-list", "--left-right", "--count", f"HEAD...{remote}/main"], cwd=REPO)
-        ahead, behind = (out.split() + ["?", "?"])[:2] if rc == 0 else ("?", "?")
-        lines.append(f"{remote}/main: local ahead {ahead}, behind {behind}")
+    rc, out, _ = run(["git", "rev-list", "--left-right", "--count", "HEAD...backup/main"], cwd=REPO)
+    ahead, behind = (out.split() + ["?", "?"])[:2] if rc == 0 else ("?", "?")
+    lines.append(f"backup/main: local ahead {ahead}, behind {behind}")
+    # origin is a mirror without .claude/ and .githooks/, so its history never contains HEAD.
+    rc, out, err = run([sys.executable, os.path.join(REPO, ".claude", "scripts", "push_origin.py"), "--check"])
+    lines.append((out or err).strip())
     dirty = [l for l in run(["git", "status", "--porcelain"], cwd=REPO)[1].splitlines() if l]
     lines.append(f"working tree: {len(dirty)} uncommitted path(s)")
     return lines, dirty

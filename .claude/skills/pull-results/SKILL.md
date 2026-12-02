@@ -20,7 +20,7 @@ Phase 4 · run by `executor` · used by `finish-run`. Results flow down; code ne
 2. **Verify locally:** rows per task match what `check-run` saw on Quest. A short count means the
    transfer or the run is incomplete — say which.
 3. **Commit explicit paths only** — `git add "$L/<model>/results…" "$L/<model>/log….txt"` — with the
-   row count in the message, then push to `origin` and `backup`.
+   row count in the message, then push as `sync-pass` step 4 does (`backup`, then `push_origin.py`).
 
 ## Done when
 

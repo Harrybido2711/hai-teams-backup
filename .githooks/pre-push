@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Layer 3. origin is a mirror of local main without .claude/ and .githooks/ (the user, 2026-12-01),
+# so only .claude/scripts/push_origin.py pushes there: a plain `git push origin main` would put both
+# back. upstream is the collaborator's and is never pushed to (CLAUDE.md).
+case "$1" in
+  origin)
+    if [ "$HAI_ORIGIN_MIRROR" != "1" ]; then
+      echo "push to origin refused: run python3 .claude/scripts/push_origin.py (origin gets main without .claude/ and .githooks/)." >&2
+      exit 1
+    fi ;;
+  upstream)
+    echo "push to upstream refused: it is the collaborator's repository." >&2
+    exit 1 ;;
+esac
+exit 0

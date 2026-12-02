@@ -155,8 +155,8 @@ WP2–WP7 can run at the same time because they own different files.
   wrong ([script-skeleton.md](script-skeleton.md) §4).
 - **Scoring is the benchmark's one lenient matcher**, imported, never copied into a runner.
 - **Row keys come from the sample file**, so `idx` keeps indexing the whole task.
-- **Git:** pull before work, stage explicit paths only, commit per finished change, push to `origin`
-  and `backup`, never `upstream`. Run `python3 .claude/scripts/check_docs.py` first.
+- **Git:** pull before work, stage explicit paths only, commit per finished change, push to `backup`
+  and mirror to `origin` (`push_origin.py`), never `upstream`. Run `python3 .claude/scripts/check_docs.py` first.
 - **Done means evidence:** paste the smoke rows or the test output. Non-empty response, parsed,
   scored, usage fields filled.
 
