@@ -62,7 +62,7 @@ def git_layer(fetch):
     rc, out, _ = run(["git", "rev-list", "--left-right", "--count", "HEAD...backup/main"], cwd=REPO)
     ahead, behind = (out.split() + ["?", "?"])[:2] if rc == 0 else ("?", "?")
     lines.append(f"backup/main: local ahead {ahead}, behind {behind}")
-    # origin is a mirror without .claude/ and .githooks/, so its history never contains HEAD.
+    # origin is a mirror without push_origin.EXCLUDE, so its history never contains HEAD.
     rc, out, err = run([sys.executable, os.path.join(REPO, ".claude", "scripts", "push_origin.py"), "--check"])
     lines.append((out or err).strip())
     dirty = [l for l in run(["git", "status", "--porcelain"], cwd=REPO)[1].splitlines() if l]

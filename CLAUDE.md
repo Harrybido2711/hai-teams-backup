@@ -184,10 +184,10 @@ Detail on any of the four, and when layers 2 and 4 apply at all:
   the user, 2026-08-22, and it applies to any kind of change — code, results, documentation. A change
   that is finished and not pushed is a change that exists in one place. Do not batch a day's work
   into one commit at the end, and do not leave a modification sitting in the working tree.
-  **Since 2026-12-01 `origin` gets main without `.claude/` and `.githooks/`; `backup` keeps
-  everything** (the user's decision). So: `git push backup main`, then
-  `python3 .claude/scripts/push_origin.py`. Never `git push origin` and never `git pull origin` —
-  why, and what a clone of `origin` lacks: `references/sync-and-consistency.md` § Layer 3.
+  **Since 2026-12-01 `origin` gets main without the agent files; `backup` keeps everything** (the
+  user's decision). So: `git push backup main`, then `python3 .claude/scripts/push_origin.py`. Never
+  `git push origin` and never `git pull origin` — which files, why, and what a clone of `origin`
+  lacks: `references/sync-and-consistency.md` § Layer 3.
   **`upstream` (cpzambo/hai-teams) is the collaborator's and is never pushed to.**
 - **Stage explicit paths for git. Never `git add -A`** — an unattended loop that did swept unreviewed
   work into commits named "watcher checkpoint" and pushed them to both remotes. The rule above raises

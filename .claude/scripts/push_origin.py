@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Push local main to `origin` without `.claude/` and `.githooks/`; `backup` keeps everything.
+"""Push local main to `origin` without the agent files in EXCLUDE; `backup` keeps everything.
 
-The user, 2026-12-01: origin should not carry the agent tooling, backup should. `.gitignore` cannot
+The user, 2026-12-01: origin should not carry the agent files, backup should. EXCLUDE is the one
+list of them; `sync-and-consistency.md` § Layer 3 is the one place the documentation names it. `.gitignore` cannot
 do that — an ignored file is in no commit, so backup would lose it too. So local main keeps tracking
 everything and origin gets a mirror: every local commit since the last one mirrored is rebuilt with
 the excluded top-level entries dropped from its tree, keeping its message, author and dates, plus a
@@ -21,7 +22,7 @@ import re
 import subprocess
 import sys
 
-EXCLUDE = (".claude", ".githooks")
+EXCLUDE = (".claude", ".githooks", "CLAUDE.md", "AGENTS.md")  # top-level entries only
 REMOTE, BRANCH = "origin", "main"
 TRAILER = "Mirror-of"
 REPO = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,

@@ -28,7 +28,7 @@ their own. This is how they are designed, run and turned into numbers.
 - **Phase 1:** EmoBench and NegotiationToM, `gpt-5.6-luna` and `gemini-3.5-flash-lite`. Phase 2:
   the other three models there, then MMLU, bbh and DocVQA, whose Qwen/Gemma/Deepseek runners are
   legacy scripts with no tag, no subsample and no per-row fields.
-- **Recorded in** `Criteria_results.xlsx` (the user's decision 2026-10-19, replacing a `Criteria`
+- **Recorded in** `Results/Criteria_results.xlsx` (the user's decision 2026-10-19, replacing a `Criteria`
   sheet in both workbooks): a sheet per benchmark, a row per selected model, accuracy beside the six
   criteria. An unconfirmed run is shown flagged; it reaches `Final_result.xlsx` once confirmed.
 
@@ -67,7 +67,7 @@ pandas and scikit-learn. AwareBench has its own, `Awareness_in_LLM/aware_criteri
 `criteria_awareness.csv`, under the same rules and taking 1, 2, 3, 6 from `criteria_report.py`; its
 excess flips pair each question's orderings ≥1 against ordering 0, clustered by question.
 
-`build_criteria_workbook.py` rebuilds `Criteria_results.xlsx` from those files, every blank with its
+`build_criteria_workbook.py` rebuilds `Results/Criteria_results.xlsx` from those files, every blank with its
 reason; never edit it by hand. It never writes `Tempo_results.xlsx` or `Final_result.xlsx`. The same
 numbers are queryable in `Results/results.db`; rebuild it too ([results-db.md](results-db.md)).
 

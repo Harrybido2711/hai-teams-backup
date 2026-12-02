@@ -1,6 +1,6 @@
 # Keeping things in sync
 
-<!-- size-budget: 8000 -->
+<!-- size-budget: 8200 -->
 <!-- One job — the four layers and when each applies — and it grew a layer on 2026-09-07 rather
      than a second job. Layer 4 carries its own procedure because it is the only layer nothing
      automatic checks: no hook fires when a finished model is left out of a workbook. Layer 3 grew
@@ -16,7 +16,7 @@ failure: a mention often needs nothing.
 |---|---|---|---|
 | 1 · local ↔ local | documents with each other | `scripts/check_docs.py` via `.githooks/pre-commit` | every commit |
 | 2 · local ↔ Quest | code on disk with code on the cluster; results on the cluster with results on disk | `scripts/check_quest_sync.py` via the `PreToolUse` hook (NegotiationToM only); `scripts/sync_audit.py` for every benchmark, by hand | any command containing the submit keyword; the audit whenever asked |
-| 3 · local ↔ git | the working tree with `backup`, and `origin` with main minus `.claude/` and `.githooks/` | the rule in `CLAUDE.md`; `.githooks/post-commit` reports; `.githooks/pre-push` refuses a direct push to `origin` | every finished change |
+| 3 · local ↔ git | the working tree with `backup`, and `origin` with main minus the agent files | the rule in `CLAUDE.md`; `.githooks/post-commit` reports; `.githooks/pre-push` refuses a direct push to `origin` | every finished change |
 | 4 · results ↔ record | a finished model's rows with its benchmark page and both workbooks | the rule in `CLAUDE.md`; nothing automatic checks it | the user confirms a model's completed run |
 
 Layer 1 rides on layer 3 on purpose: since every finished change has to be committed, the commit is
@@ -91,20 +91,21 @@ Committed, then `git push backup main && python3 .claude/scripts/push_origin.py`
 `post-commit` only reports what is unpushed; it never pushes, because publishing stays a decision
 someone makes.
 
-**`backup` holds everything; `origin` holds main without `.claude/` and `.githooks/`** — the user,
-2026-12-01. `.gitignore` could not do it: an ignored file is in no commit, so `backup` would lose it
-too. So local main tracks everything and `push_origin.py` rebuilds each new commit without those two
-entries — same message, author and dates, plus a `Mirror-of: <local sha>` trailer it resumes from —
-and pushes that. Consequences:
+**`backup` holds everything; `origin` holds main without the agent files** — `.claude/`,
+`.githooks/`, `CLAUDE.md` and `AGENTS.md`, the user's decision of 2026-12-01. The list is `EXCLUDE`
+in `push_origin.py`; this sentence names it, nothing else does. `.gitignore` could not do it: an
+ignored file is in no commit, so `backup` would lose it too. So local main tracks everything and
+`push_origin.py` rebuilds each new commit without those top-level entries — same message, author
+and dates, plus a `Mirror-of: <local sha>` trailer it resumes from — and pushes that. Consequences:
 
 - **origin's history is not local history.** `git status` saying main and `origin/main` have
   diverged is expected. Never `git push origin main` — `pre-push` refuses it, since it would put
-  both folders back — and **never `git pull origin`**: merging the mirror deletes `.claude/` here.
+  the agent files back — and **never `git pull origin`**: merging the mirror deletes them here.
   Local main tracks `backup/main`, so a bare `git pull`, `git push` or VS Code's sync uses `backup`.
-- **A clone of `origin` cannot rebuild the workbooks.** `Results/*.py` and `aware_criteria.py`
-  import from `.claude/scripts/`, and `CLAUDE.md`'s links into `.claude/` are dead there. `backup`
-  is the complete copy.
-- **Is origin current?** `push_origin.py --check` — origin's tree equals main's minus the two
+- **A clone of `origin` has no rules and cannot rebuild the workbooks.** No `CLAUDE.md`, no
+  `AGENTS.md` for Codex, and `Results/*.py` and `aware_criteria.py` import from `.claude/scripts/`.
+  `backup` is the complete copy.
+- **Is origin current?** `push_origin.py --check` — origin's tree equals main's minus the excluded
   entries, or it says what is wrong. `sync_audit.py` prints the same line.
 
 ## Disagreeing with the check

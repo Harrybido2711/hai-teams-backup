@@ -111,7 +111,7 @@ the same tokens. Latency cannot be converted, so it describes DeepInfra only.
 **D3. MultiChallenge and Wonderbread.** Recommended: compute from full-run rows with no sampling, once
 each model's judging has finished.
 
-**D4. Where estimates are recorded.** Recommended: `Criteria_results.xlsx` and `Results/results.db`,
+**D4. Where estimates are recorded.** Recommended: `Results/Criteria_results.xlsx` and `Results/results.db`,
 flagged as a 10% estimate, never in `Tempo_results.xlsx` or `Final_result.xlsx`.
 
 ## Packages and order

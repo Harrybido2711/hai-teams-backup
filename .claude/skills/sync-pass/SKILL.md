@@ -23,7 +23,7 @@ Phase 5 · run by whoever made the change · the last step of every workflow tha
    staging. 2026-11-09: a session committed a peer's unreviewed runner and judge edits as its own
    (`fc27e5ff`); review then found two Qwen producers able to write one judge file, fixed in `3979c63d`.
    Commit with a heredoc message, then `git push backup main && python3 .claude/scripts/push_origin.py`
-   — origin gets main without `.claude/` and `.githooks/` ([sync-and-consistency.md](../../references/sync-and-consistency.md) § Layer 3).
+   — origin gets main without the agent files ([sync-and-consistency.md](../../references/sync-and-consistency.md) § Layer 3).
 5. **Layer 4:** only when a model finished a benchmark and the user confirmed it → `record-results`.
 6. **Report** which layers ran and why any was skipped.
 

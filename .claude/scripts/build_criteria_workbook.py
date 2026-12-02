@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build Criteria_results.xlsx: accuracy beside the six evaluation criteria, one sheet per
+"""Build Results/Criteria_results.xlsx: accuracy beside the six evaluation criteria, one sheet per
 benchmark, one row per selected model, from the files the criteria scripts wrote.
 
-    python3 .claude/scripts/build_criteria_workbook.py [--out Criteria_results.xlsx]
+    python3 .claude/scripts/build_criteria_workbook.py [--out Results/Criteria_results.xlsx]
 
 Sources, never another summary of them:
 - accuracy — Final_result.xlsx, the reported number. A selected model whose run is finished but not
@@ -371,7 +371,7 @@ def sources(ws):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(ROOT, "Criteria_results.xlsx"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "Results", "Criteria_results.xlsx"))
     args = ap.parse_args()
     with open(AWARE_CSV) as fh:
         aware = {r["slot"]: r for r in csv.DictReader(fh)}
